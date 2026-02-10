@@ -1,6 +1,6 @@
 import 'dart:async';
 import 'package:araee/pages/analista/listado_gestores.dart';
-import 'package:araee/pages/login.dart';
+import 'package:araee/pages/home/home.dart';
 import 'package:araee/pages/operador/listado_aparatos.dart';
 import 'package:araee/pages/otro/no_disponible.dart';
 import 'package:araee/provider/AppBlocProvider.dart';
@@ -11,6 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:oktoast/oktoast.dart';
+//import 'package:araee/pages/login.dart';
 
 /// Token de Firebase Cloud Messaging para notificaciones push
 String? fcmKey;
@@ -218,13 +219,14 @@ class _MyAppState extends State<MyApp> {
             }
 
             // Usuario no autenticado, mostrar pantalla de login
-            AppLogger.auth("Usuario no autenticado, mostrando login");
+            AppLogger.auth("Usuario no autenticado, mostrando home");
             AppLogger.auth(
               "ConnectionState final: ${uSnapshot.connectionState}",
             );
             AppLogger.auth("HasData: ${uSnapshot.hasData}");
             AppLogger.auth("Data: ${uSnapshot.data?.email ?? 'null'}");
-            return const LoginPage();
+            // return const LoginPage();
+            return const HomePage();
           },
         ),
       ),

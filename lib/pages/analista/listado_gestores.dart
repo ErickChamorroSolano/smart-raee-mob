@@ -367,7 +367,7 @@ class _ListadoGestoresPageState extends State<ListadoGestoresPage> {
 
                           if (gestorDoc.exists) {
                             print(
-                              "✅ Gestor encontrado, redirigiendo a análisis...",
+                              "✅ Gestor encontrado, redirigiendo a muestras...",
                             );
                             Navigator.pushReplacement(
                               context,
@@ -401,7 +401,8 @@ class _ListadoGestoresPageState extends State<ListadoGestoresPage> {
                             children: [
                               CircularProgressIndicator(),
                               SizedBox(height: 16),
-                              Text("Redirigiendo a análisis..."),
+                              Text("Cargando..."),
+                              //Text("Redirigiendo a análisis..."),
                             ],
                           ),
                         ),

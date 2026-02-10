@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:araee/bloc/SecurityBloc.dart';
 import 'package:araee/bloc/VersionBloc.dart';
+import 'package:araee/pages/home/home.dart';
 import 'package:araee/provider/AppBlocProvider.dart';
 import 'package:araee/utils/error_handler.dart';
 import 'package:araee/utils/logger.dart';
@@ -386,6 +387,27 @@ class _LoginPageState extends State<LoginPage> {
                                 ),
                         ),
                       ),
+                      const SizedBox(height: 18),
+                        Center(
+                          child: TextButton(
+                            onPressed: () {
+                              Navigator.pushAndRemoveUntil(context, MaterialPageRoute(builder: (_) => const HomePage()),
+                              (route) => false);
+                            },
+                            style: TextButton.styleFrom(
+                              foregroundColor: const Color(0xFF067a82),
+                            ),
+                            child: Text(
+                              'Volver',
+                              style: TextStyle(
+                                fontSize: 14,
+                                fontWeight: FontWeight.w500,
+                                decoration: TextDecoration.underline,
+                              ),
+                            ),
+                          ),
+                        ),
+
                       const SizedBox(height: 18),
                       FutureBuilder<String>(
                         future: versionBloc.getCurrentVersion(),
