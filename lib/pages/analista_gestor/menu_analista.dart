@@ -1,6 +1,7 @@
 import 'package:araee/bloc/SecurityBloc.dart';
 import 'package:araee/model/Usuario.dart';
-import 'package:araee/pages/login.dart';
+import 'package:araee/pages/home/home.dart';
+// import 'package:araee/pages/login.dart';
 import 'package:araee/pages/password.dart';
 import 'package:araee/provider/AppBlocProvider.dart';
 import 'package:flutter/material.dart';
@@ -52,7 +53,7 @@ class MenuAnalistaPage extends StatelessWidget {
               await securityBloc.logout();
               // Navegar a la pantalla de login limpiando toda la pila de navegación
               Navigator.of(context).pushAndRemoveUntil(
-                MaterialPageRoute(builder: (context) => const LoginPage()),
+                MaterialPageRoute(builder: (context) => const HomePage()),
                 (route) => false,
               );
             },

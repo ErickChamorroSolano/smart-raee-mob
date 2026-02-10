@@ -1,6 +1,6 @@
+import 'package:araee/services/categoria_services.dart';
 import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
-
 import '../../model/aparato.dart';
 import '../../services/aparato_service.dart';
 import '../../widget/grupo_popup.dart';
@@ -14,6 +14,8 @@ class AparatoListPage extends StatefulWidget {
 
 class _AparatoListPageState extends State<AparatoListPage> {
   final AparatoService _service = AparatoService();
+  final CategoriaService _categoriaService = CategoriaService();
+  
   String _filtro = '';
 
   @override
@@ -38,11 +40,11 @@ class _AparatoListPageState extends State<AparatoListPage> {
                 }
 
                 final aparatos = snapshot.data!.docs
-                    .map((e) => Aparato.fromFirestore(e))
-                    .where((a) => a.nombre
-                        .toLowerCase()
-                        .contains(_filtro.toLowerCase()))
-                    .toList();
+                  .map((e) => Aparato.fromFirestore(e))
+                  .where((a) => a.nombre
+                      .toLowerCase()
+                      .contains(_filtro.toLowerCase()))
+                  .toList();
 
                 return ListView.builder(
                   itemCount: aparatos.length,
@@ -105,14 +107,19 @@ class _AparatoListPageState extends State<AparatoListPage> {
           borderRadius: BorderRadius.circular(8)
         )
       ),
-      onPressed: () {
-        mostrarPopupGrupo(
-          context: context,
-          estado: estado,
-          grupo: grupo,
-          categoria: aparato.categoria,
-          subcategoria: aparato.subcategoria,
-        );
+      onPressed: () async {
+        final nombreCategoria = await _categoriaService.obtenerNombreCategoria(aparato.categoria);
+        final nombreSubcategoria = await _categoriaService.obtenerNombreSubcategoria(aparato.subcategoria);
+
+        if (!context.mounted) return;
+          mostrarPopupGrupo(
+            context: context,
+            estado: estado,
+            grupo: grupo,
+            categoria: nombreCategoria,
+            subcategoria: nombreSubcategoria,
+            nombreAparato: aparato.nombre,
+          );
       },
       child: Text(grupo),
     );

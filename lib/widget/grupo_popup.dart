@@ -6,6 +6,7 @@ void mostrarPopupGrupo({
   required String grupo,
   required String categoria,
   required String subcategoria,
+  required String nombreAparato,
 }) {
   Color fondo;
   String titulo;
@@ -38,20 +39,57 @@ void mostrarPopupGrupo({
     context: context,
     builder: (_) => AlertDialog(
       backgroundColor: fondo.withOpacity(0.9),
-      title: Text(titulo, style: const TextStyle(color: Colors.white,)),
+      //title: Text(nombreAparato, style: const TextStyle(color: Colors.white)),
       content: Column(
         mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text('Grupo: $grupo', style: const TextStyle(color: Colors.white)),
-          const SizedBox(height: 8),
+          // 🔹 Nombre del aparato
           Text(
-            'Categoría: $categoria',
-            style: const TextStyle(color: Colors.white),
+            nombreAparato,
+            textAlign: TextAlign.center,
+            style: const TextStyle(
+              fontSize: 16, // mediano
+              fontWeight: FontWeight.w500,
+              color: Colors.white
+            ),
           ),
+
+          const SizedBox(height: 8),
+
+          // 🔹 Estado
           Text(
-            'Subcategoría: $subcategoria',
-            style: const TextStyle(color: Colors.white),
+            estado,
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: estado == 'CONTAMINADO' ? 35 : 40, // más pequeño si es CONTAMINADO
+              fontWeight: FontWeight.bold,
+              color: Colors.white
+            ),
+          ),
+
+          const SizedBox(height: 16),
+
+          // 🔹 Grupo
+          _filaEtiqueta(
+            etiqueta: 'Grupo:',
+            valor: grupo,
+          ),
+
+          const SizedBox(height: 6),
+
+          // 🔹 Categoría
+          _filaEtiqueta(
+            etiqueta: 'Categoría:',
+            valor: categoria,
+          ),
+
+          const SizedBox(height: 6),
+
+          // 🔹 Subcategoría
+          _filaEtiqueta(
+            etiqueta: 'Subcategoría:',
+            valor: subcategoria,
           ),
           const SizedBox(height: 12),
           Text(
@@ -64,6 +102,31 @@ void mostrarPopupGrupo({
         TextButton(
           onPressed: () => Navigator.pop(context),
           child: const Text('Cerrar', style: TextStyle(color: Colors.white)),
+        ),
+      ],
+    ),
+  );
+}
+
+Widget _filaEtiqueta({
+  required String etiqueta,
+  required String valor,
+}) {
+  return RichText(
+    textAlign: TextAlign.left,
+    text: TextSpan(
+      style: const TextStyle(
+        fontSize: 14,
+        color: Colors.white,
+      ),
+      children: [
+        TextSpan(
+          text: '$etiqueta ',
+          style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
+        ),
+        TextSpan(
+          text: valor,
+          style: const TextStyle(fontWeight: FontWeight.normal, color: Colors.white),
         ),
       ],
     ),
